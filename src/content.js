@@ -207,5 +207,38 @@ export const learningSkills = [
   { name: "GraphQL", after: "MongoDB" },
 ];
 
-export const contactText =
-  "Have something to say, build, discuss, or just want to say hello? Drop me a message.";
+export const contact = {
+  text: "Have something to say, build, discuss, or just want to say hello? Drop me a message.",
+
+  // "missing" and "invalid" are handwritten under a field that needs fixing.
+  fields: [
+    {
+      name: "name",
+      label: "Name",
+      placeholder: "Your name",
+      missing: "Please enter your name.",
+    },
+    {
+      name: "email",
+      type: "email",
+      label: "Email",
+      placeholder: "you@example.com",
+      missing: "Please enter your email address.",
+      invalid: "Please enter a valid email address.",
+    },
+    {
+      name: "message",
+      rows: 5,
+      label: "Message",
+      placeholder: "What's on your mind?",
+      missing: "Please enter a message.",
+    },
+  ],
+
+  send: "Send",
+  sending: "Sending...",
+  sent: "Sent!",
+  thanks: "Thanks, your message is on its way to me.",
+  failed:
+    "That didn't go through. Please try again, or email me at zaidbinshams@gmail.com.",
+};

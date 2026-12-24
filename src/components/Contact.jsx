@@ -1,185 +1,148 @@
-import { useEffect, useState } from "react";
-import { useForm, ValidationError } from "@formspree/react";
-import { contactText, titles } from "../content";
+import { useEffect, useRef, useState } from "react";
+import { useForm } from "@formspree/react";
+import { contact, status, titles } from "../content";
+import { useTimeInIndia } from "../hooks/useTimeInIndia";
 import SectionTitle from "./SectionTitle";
 import "./Contact.css";
 
 const FORM_ID = "mnpnrljj";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export default function Contact() {
-  const [state, handleSubmit, reset] = useForm(FORM_ID);
+// Returns the problems by field name, or an empty object if all is well.
+function findProblems(data) {
+  const problems = {};
 
-  const [errors, setErrors] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  for (const { name, missing, invalid } of contact.fields) {
+    const value = data.get(name).trim();
 
+    if (!value) problems[name] = missing;
+    else if (name === "email" && !EMAIL_PATTERN.test(value)) {
+      problems[name] = invalid;
+    }
+  }
+
+  return problems;
+}
+
+function Field({ field, problem, onChange }) {
+  const { name, label, placeholder, type, rows } = field;
+  const Input = rows ? "textarea" : "input";
+  const problemId = `${name}-problem`;
+
+  return (
+    <div className="contact-field">
+      <label htmlFor={name}>{label}</label>
+
+      <Input
+        id={name}
+        name={name}
+        type={type}
+        rows={rows}
+        placeholder={placeholder}
+        autoComplete={rows ? undefined : name}
+        onChange={onChange}
+        aria-invalid={Boolean(problem)}
+        aria-describedby={problem ? problemId : undefined}
+      />
+
+      {problem && (
+        <p className="hand contact-problem" id={problemId}>
+          {problem}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ContactForm() {
+  const formRef = useRef(null);
+  const [problems, setProblems] = useState({});
+  const [state, send, reset] = useForm(FORM_ID);
+
+  // Empty the form once the message is sent.
+  useEffect(() => {
+    if (state.succeeded) formRef.current.reset();
+  }, [state.succeeded]);
+
+  // Then let the button go from "Sent!" back to "Send".
   useEffect(() => {
     if (!state.succeeded) return;
 
-    const timer = setTimeout(() => {
-        reset();
-    }, 3000);
-
-        return () => clearTimeout(timer);
+    const timer = setTimeout(reset, 8000);
+    return () => clearTimeout(timer);
   }, [state.succeeded, reset]);
 
-  const handleFormSubmit = (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
 
     const form = event.currentTarget;
+    const data = new FormData(form);
+    const found = findProblems(data);
+    setProblems(found);
 
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
-
-    const newErrors = {
-      name: "",
-      email: "",
-      message: "",
-    };
-
-    if (!name) {
-      newErrors.name = "Please enter your name.";
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-    if (!email) {
-      newErrors.email = "Please enter your email address.";
-    } else if (!emailPattern.test(email)) {
-      newErrors.email = "Please enter a valid email address.";
-    }
-
-    if (!message) {
-      newErrors.message = "Please enter a message.";
-    }
-
-    setErrors(newErrors);
-
-    const hasErrors = Object.values(newErrors).some(Boolean);
-
-    if (hasErrors) {
-      return;
-    }
-
-    handleSubmit(event);
+    const [firstProblem] = Object.keys(found);
+    if (firstProblem) form.elements[firstProblem].focus();
+    else send(data);
   };
 
-  const clearFieldError = (field) => {
-    if (!errors[field]) return;
-
-    setErrors((current) => ({
-      ...current,
-      [field]: "",
-    }));
+  const clearProblem = (name) => {
+    if (problems[name]) setProblems({ ...problems, [name]: undefined });
   };
+
+  // What Formspree itself says about a field, for example a rejected address.
+  const problemFromServer = (name) =>
+    state.errors?.getFieldErrors(name)[0]?.message;
+
+  let buttonText = contact.send;
+  if (state.submitting) buttonText = contact.sending;
+  if (state.succeeded) buttonText = contact.sent;
 
   return (
-    <section id="contact" className="contact">
-      <div className="contact-content">
+    <form
+      className="contact-form"
+      ref={formRef}
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      {contact.fields.map((field) => (
+        <Field
+          key={field.name}
+          field={field}
+          problem={problems[field.name] ?? problemFromServer(field.name)}
+          onChange={() => clearProblem(field.name)}
+        />
+      ))}
+
+      <button
+        className="button button-filled"
+        type="submit"
+        disabled={state.submitting}
+      >
+        {buttonText}
+      </button>
+
+      <p className="contact-result" role="status">
+        {state.succeeded && contact.thanks}
+        {state.errors && contact.failed}
+      </p>
+    </form>
+  );
+}
+
+export default function Contact() {
+  const time = useTimeInIndia();
+
+  return (
+    <section className="section wrap contact" id="contact">
+      <div>
         <SectionTitle title={titles.contact} />
-
-        <p className="contact-intro">{contactText}</p>
-
-        <form
-          className="contact-form"
-          onSubmit={handleFormSubmit}
-          noValidate
-        >
-          <div className="contact-field">
-            <label htmlFor="name">Name</label>
-
-            <input
-              id="name"
-              name="name"
-              type="text"
-              placeholder="Your name"
-              autoComplete="name"
-              onChange={() => clearFieldError("name")}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "name-error" : undefined}
-            />
-
-            {errors.name && (
-              <div id="name-error" className="contact-validation-error">
-                {errors.name}
-              </div>
-            )}
-
-            <ValidationError
-              prefix="Name"
-              field="name"
-              errors={state.errors}
-            />
-          </div>
-
-          <div className="contact-field">
-            <label htmlFor="email">Email</label>
-
-            <input
-              id="email"
-              name="email"
-              type="text"
-              inputMode="email"
-              placeholder="you@example.com"
-              autoComplete="email"
-              onChange={() => clearFieldError("email")}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "email-error" : undefined}
-            />
-
-            {errors.email && (
-              <div id="email-error" className="contact-validation-error">
-                {errors.email}
-              </div>
-            )}
-
-            <ValidationError
-              prefix="Email"
-              field="email"
-              errors={state.errors}
-            />
-          </div>
-
-          <div className="contact-field">
-            <label htmlFor="message">Message</label>
-
-            <textarea
-              id="message"
-              name="message"
-              placeholder="What's on your mind?"
-              rows="5"
-              onChange={() => clearFieldError("message")}
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={errors.message ? "message-error" : undefined}
-            />
-
-            {errors.message && (
-              <div id="message-error" className="contact-validation-error">
-                {errors.message}
-              </div>
-            )}
-
-            <ValidationError
-              prefix="Message"
-              field="message"
-              errors={state.errors}
-            />
-          </div>
-
-          <ValidationError errors={state.errors} />
-
-          <button type="submit" disabled={state.submitting}>
-            {state.submitting
-              ? "Sending..."
-              : state.succeeded
-              ? "Sent!"
-              : "Send"}
-          </button>
-        </form>
+        <p className="contact-text">{contact.text}</p>
+        <p className="hand contact-status">
+          it's {time} here. {status}
+        </p>
       </div>
+
+      <ContactForm />
     </section>
   );
 }

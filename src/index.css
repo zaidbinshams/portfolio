@@ -7,18 +7,6 @@
 
   --font-body: "Rubik Variable", system-ui, sans-serif;
   --font-hand: "Reenie Beanie", cursive;
-
-  /* Names used by the old sections. They go once every section is rebuilt. */
-  --page: var(--paper);
-  --surface: color-mix(in srgb, var(--ink) 4%, var(--paper));
-  --surface-hover: color-mix(in srgb, var(--ink) 8%, var(--paper));
-  --text: var(--ink);
-  --muted: color-mix(in srgb, var(--ink) 70%, var(--paper));
-  --subtle: color-mix(in srgb, var(--ink) 62%, var(--paper));
-  --border: color-mix(in srgb, var(--ink) 18%, var(--paper));
-  --border-strong: color-mix(in srgb, var(--ink) 32%, var(--paper));
-  --accent: var(--ink);
-  --accent-text: var(--paper);
 }
 
 :root[data-lights="off"] {
@@ -31,10 +19,6 @@
 
 * {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -143,15 +127,7 @@ a {
   transform: translateY(0);
 }
 
-section {
-  scroll-margin-top: 0.2rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .reveal {
     opacity: 1;
     transform: none;

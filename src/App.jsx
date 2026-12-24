@@ -6,7 +6,6 @@ import Skills from "./components/Skills";
 import MoreProjects from "./components/MoreProjects";
 import Contact from "./components/Contact";
 import Reveal from "./components/Reveal";
-import Footer from "./components/Footer";
 import { useLights } from "./hooks/useLights";
 
 function App() {
@@ -36,7 +35,6 @@ function App() {
         <Reveal>
           <Contact />
         </Reveal>
-        <Footer />
       </main>
     </>
   );

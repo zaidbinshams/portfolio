@@ -1,167 +1,86 @@
 .contact {
-  padding: 6rem 7rem 3rem;
-  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 60px;
+
+  padding-bottom: 80px; /* the end of the page */
 }
 
-.contact-content {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.contact h2 {
+.contact-text {
+  max-width: 26em;
   margin: 0;
-  color: var(--text);
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
 }
 
-.contact-intro {
-  max-width: 600px;
-  margin: 1.5rem 0 2.5rem;
-  color: var(--muted);
-  font-size: 1.1rem;
-  font-weight: 300;
-  line-height: 1.5;
+.contact-status {
+  width: fit-content;
+  margin: 26px 0 0;
+  rotate: -2deg;
 }
 
 .contact-form {
-  width: 100%;
-  max-width: 600px;
+  display: grid;
+  gap: 14px;
+}
+
+.contact-form .button {
+  justify-self: start;
+}
+
+.contact-form .button:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .contact-field {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1.5rem;
+  display: grid;
+  gap: 5px;
 }
 
 .contact-field label {
-  margin-bottom: 0.4rem;
-  color: var(--text);
-  font-size: 0.85rem;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .contact-field input,
 .contact-field textarea {
   width: 100%;
-  padding: 0.55rem 0;
+  padding: 12px 14px;
 
-  border: none;
-  border-bottom: 1px solid var(--border-strong);
-
-  outline: none;
-  box-shadow: none;
-
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
   background: transparent;
-  color: var(--text);
 
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 300;
-
-  box-sizing: border-box;
-
-  transition: border-color 0.2s ease;
-}
-
-.contact-field input:focus,
-.contact-field textarea:focus {
-  outline: none;
-  box-shadow: none;
-  border-bottom-color: var(--text);
-}
-
-.contact-field input:focus-visible,
-.contact-field textarea:focus-visible {
-  outline: none;
-  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
 }
 
 .contact-field textarea {
-  min-height: 90px;
   resize: vertical;
-  line-height: 1.5;
 }
 
-.contact-field input::placeholder,
-.contact-field textarea::placeholder {
-  color: var(--subtle);
+.contact-field ::placeholder {
+  color: inherit;
+  opacity: 0.7;
 }
 
-.contact-validation-error,
-.contact-field > div {
-  margin-top: 0.35rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 300;
+.contact-field [aria-invalid="true"] {
+  border-color: var(--pen);
 }
 
-.contact-form > div[role="alert"] {
-  color: var(--muted);
-  margin-top: -0.5rem;
-  margin-bottom: 1rem;
+.contact-problem {
+  margin: 4px 0 0;
+  font-size: 30px;
 }
 
-.contact button {
-  margin-top: 0.25rem;
-  padding: 0.75rem 1.6rem;
-
-  border: none;
-  border-radius: 999px;
-
-  background: var(--accent);
-  color: var(--accent-text);
-
-  font-family: inherit;
-  font-size: 0.9rem;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    opacity 0.2s ease;
+.contact-result {
+  min-height: 1.55em; /* so the page doesn't move when the message appears */
+  margin: 0;
 }
 
-.contact button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  background: var(--surface-hover);
-}
-
-.contact button:focus-visible {
-  outline: none;
-  box-shadow: none;
-}
-
-.contact button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-@media (max-width: 768px) {
+@media (max-width: 760px) {
   .contact {
-    padding: 5rem 1.5rem 3rem;
-  }
-
-  .contact-content {
-    max-width: none;
-  }
-
-  .contact h2 {
-    font-size: clamp(3rem, 14vw, 5rem);
-  }
-
-  .contact-intro {
-    margin-top: 1.25rem;
-    margin-bottom: 2.25rem;
-    font-size: 1rem;
-  }
-
-  .contact-form {
-    max-width: none;
+    grid-template-columns: 1fr;
+    row-gap: 36px;
   }
 }
