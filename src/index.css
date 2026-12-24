@@ -92,6 +92,34 @@ a {
   clip-path: inset(50%);
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+
+  height: 46px;
+  padding: 0 20px;
+
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: none;
+
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-filled {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button-plain {
+  padding-inline: 12px;
+  border-color: transparent;
+}
+
 .hand {
   color: var(--pen);
   font-family: var(--font-hand);

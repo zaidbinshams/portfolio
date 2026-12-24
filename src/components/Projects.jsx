@@ -1,26 +1,59 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects, titles } from "../content";
+import { holdInPlace } from "../holdInPlace";
 import { usePageColors } from "../hooks/usePageColors";
 import { usePassingRow } from "../hooks/usePassingRow";
 import { projectColors } from "../projectColors";
 import ProjectRow from "./ProjectRow";
 import "./Projects.css";
 
+const PANEL_TIME = 520; // ms, a little longer than the panel's CSS transition
+
 export default function Projects({ lightsOn }) {
   const listRef = useRef(null);
+  const movingUntil = useRef(0);
+  const [open, setOpen] = useState(null);
   const [hovered, setHovered] = useState(null);
   const passing = usePassingRow(listRef);
 
-  const lit = hovered ?? passing;
+  // Whose colours the page wears: hovered first, then open, then passing by.
+  const lit = hovered ?? open ?? passing;
   const colors = projectColors[projects[lit]?.id];
   usePageColors(lightsOn ? colors?.day : (colors?.night ?? colors?.day));
 
+  const toggle = (index) => {
+    const row = listRef.current.querySelector(`[data-project-row="${index}"]`);
+
+    movingUntil.current = performance.now() + PANEL_TIME;
+    holdInPlace(row, PANEL_TIME);
+    setOpen(open === index ? null : index);
+  };
+
   const handlePointerMove = (event) => {
     if (event.pointerType !== "mouse") return;
+    // Rows sliding under a still mouse don't count as hovering over them.
+    if (performance.now() < movingUntil.current) return;
 
     const row = event.target.closest("[data-project-row]");
     setHovered(row ? Number(row.dataset.projectRow) : null);
   };
+
+  useEffect(() => {
+    if (open === null) return;
+
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+
+      movingUntil.current = performance.now() + PANEL_TIME;
+      setOpen(null);
+      listRef.current
+        .querySelector(`[data-project-row="${open}"] button`)
+        .focus({ preventScroll: true });
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
   return (
     <section className="wrap" id="projects">
@@ -38,6 +71,8 @@ export default function Projects({ lightsOn }) {
             project={project}
             index={index}
             isLit={index === lit}
+            isOpen={index === open}
+            onToggle={toggle}
           />
         ))}
       </ul>

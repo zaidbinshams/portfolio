@@ -1,10 +1,11 @@
 .project-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 0 30px;
 
   padding-block: 4px;
+  cursor: pointer;
 }
 
 .project-heading {
@@ -25,6 +26,20 @@
   transition: opacity 0.25s ease;
 }
 
+.project-name button {
+  position: relative; /* the pen circle goes around it */
+
+  padding: 0;
+  border: none;
+  background: none;
+
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .project-note {
   rotate: -3deg;
 }
@@ -33,24 +48,67 @@
   display: flex;
   gap: 22px;
   font-weight: 500;
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+
+/* The open panel has its own links. */
+.project-open .project-links {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .project-links a {
   padding-block: 10px;
 }
 
-@media (max-width: 760px) {
+/* Drawn in pen, and turns into an x while the project is open. */
+.project-plus {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 4;
+  stroke-linecap: round;
+
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1),
+    stroke 0.3s ease;
+}
+
+.project-lit .project-plus {
+  transform: scale(1.18);
+}
+
+.project-open .project-plus {
+  transform: rotate(45deg);
+}
+
+/* No room for the links beside the name, so there they are only in the panel. */
+@media (max-width: 999px) {
   .project-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
   }
 
+  .project-links {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
   .project-heading {
     gap: 0 18px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-name {
+  .project-name,
+  .project-links,
+  .project-plus {
     transition: none;
   }
 }

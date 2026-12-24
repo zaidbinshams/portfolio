@@ -1,0 +1,86 @@
+/* Opens by growing its only row from nothing (0fr) to its full height (1fr). */
+.project-panel {
+  --side-room: clamp(18px, 4vw, 34px); /* so the clipping spares the print */
+
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: calc(var(--side-room) * -1);
+
+  visibility: hidden; /* also keeps the links out of reach while closed */
+  transition:
+    grid-template-rows 0.45s ease-in-out,
+    visibility 0.45s;
+}
+
+.project-open .project-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.project-panel-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project-panel-content {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  align-items: center;
+  gap: 26px 60px;
+
+  padding: 34px var(--side-room) 58px;
+}
+
+.project-panel-content > * {
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s ease-in-out;
+}
+
+/* The print drops into place, and lifts off again on closing. */
+.project-panel-content > .print {
+  transform: translateY(-26px) rotate(-5deg);
+}
+
+.project-open .project-panel-content > * {
+  opacity: 1;
+  transform: none;
+}
+
+.project-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-description {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.project-technologies {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .project-panel-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-panel,
+  .project-panel-content > * {
+    transition: none;
+  }
+}

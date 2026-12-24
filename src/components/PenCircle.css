@@ -1,0 +1,43 @@
+.pen-circle {
+  position: absolute;
+  top: -6%;
+  left: -4%;
+
+  width: 108%;
+  height: 114%;
+  overflow: visible;
+
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    visibility 0.55s,
+    stroke 0.3s ease;
+}
+
+/* The line is one dash as long as the whole stroke (pathLength is 1). Sliding
+   the dash along the path makes the pen draw it, and sliding back undraws it. */
+.pen-circle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.55s ease-in-out;
+}
+
+.pen-circle-drawn {
+  visibility: visible;
+}
+
+.pen-circle-drawn path {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-circle,
+  .pen-circle path {
+    transition: none;
+  }
+}

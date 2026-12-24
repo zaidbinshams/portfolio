@@ -2,9 +2,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  overflow-anchor: none; /* holdInPlace.js does this job */
 }
 
-/* While one project has the page's colour, the others step back. */
-.project-list-lit .project:not(.project-lit) .project-name {
+/* While one project has the page's colours, the others step back. */
+.project-list-lit .project:not(.project-lit, .project-open) .project-name {
   opacity: 0.6;
 }

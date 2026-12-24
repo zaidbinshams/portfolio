@@ -1,0 +1,24 @@
+.print {
+  position: relative;
+  padding: 12px;
+
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 22%);
+  color: #1a1a1a;
+  rotate: 1.5deg;
+}
+
+.print::before {
+  content: "";
+
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 54px);
+  z-index: 1;
+
+  width: 108px;
+  height: 31px;
+
+  background: rgb(251 233 154 / 85%);
+  rotate: -3deg;
+}
