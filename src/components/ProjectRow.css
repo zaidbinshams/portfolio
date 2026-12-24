@@ -1,0 +1,56 @@
+.project-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 30px;
+
+  padding-block: 4px;
+}
+
+.project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+
+.project-name {
+  margin: 0;
+
+  font-size: clamp(33px, 4vw, 53px);
+  font-weight: 500;
+  letter-spacing: -0.042em;
+  line-height: 1.24;
+
+  transition: opacity 0.25s ease;
+}
+
+.project-note {
+  rotate: -3deg;
+}
+
+.project-links {
+  display: flex;
+  gap: 22px;
+  font-weight: 500;
+}
+
+.project-links a {
+  padding-block: 10px;
+}
+
+@media (max-width: 760px) {
+  .project-row {
+    grid-template-columns: 1fr;
+  }
+
+  .project-heading {
+    gap: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-name {
+    transition: none;
+  }
+}

@@ -4,6 +4,7 @@ import Projects from "./components/Projects";
 import Work from "./components/Work";
 import Education from "./components/Education";
 import Skills from "./components/Skills";
+import MoreProjects from "./components/MoreProjects";
 import Contact from "./components/Contact";
 import Reveal from "./components/Reveal";
 import Footer from "./components/Footer";
@@ -19,9 +20,7 @@ function App() {
       <main>
         <Intro />
 
-        <Reveal>
-          <Projects />
-        </Reveal>
+        <Projects lightsOn={lightsOn} />
 
         <Reveal>
           <Work />
@@ -33,6 +32,10 @@ function App() {
 
         <Reveal>
           <Skills />
+        </Reveal>
+
+        <Reveal>
+          <MoreProjects />
         </Reveal>
 
         <Reveal>

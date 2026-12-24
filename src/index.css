@@ -78,6 +78,20 @@ a {
   margin-inline: auto;
 }
 
+.section {
+  padding-top: clamp(70px, 10vh, 110px);
+}
+
+/* For headings that only screen readers need. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .hand {
   color: var(--pen);
   font-family: var(--font-hand);
