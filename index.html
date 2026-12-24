@@ -25,14 +25,35 @@
   <meta
   name="theme-color"
   media="(prefers-color-scheme: dark)"
-  content="#101010"
+  content="#26282d"
 />
 
 <meta
   name="theme-color"
   media="(prefers-color-scheme: light)"
-  content="#ffffff"
+  content="#f3f3ef"
 />
+
+  <script>
+    // Runs before the page is drawn, so it never flashes the wrong colours:
+    // use the visitor's saved choice, or else their device's setting.
+    {
+      let lights = null;
+
+      try {
+        lights = localStorage.getItem("lights");
+      } catch {
+        // storage is blocked, so follow the device
+      }
+
+      if (lights !== "on" && lights !== "off") {
+        const darkDevice = matchMedia("(prefers-color-scheme: dark)").matches;
+        lights = darkDevice ? "off" : "on";
+      }
+
+      document.documentElement.dataset.lights = lights;
+    }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>

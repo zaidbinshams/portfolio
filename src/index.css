@@ -1,39 +1,32 @@
-@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap");
-
 :root {
-  color-scheme: dark;
-
-  --page: #101010;
-  --surface: #191919;
-  --surface-hover: #242424;
-
-  --text: #f2f2f2;
-  --muted: #a0a0a0;
-  --subtle: #777777;
-
-  --border: #303030;
-  --border-strong: #484848;
-
-  --accent: #f2f2f2;
-  --accent-text: #101010;
-}
-
-:root[data-theme="light"] {
   color-scheme: light;
 
-  --page: #ffffff;
-  --surface: #f7f7f7;
-  --surface-hover: #eeeeee;
+  --paper: #f3f3ef; /* page background */
+  --ink: #1a1a1a; /* text */
+  --pen: #c8102e; /* handwriting and drawings */
 
-  --text: #111111;
-  --muted: #666666;
-  --subtle: #888888;
+  --font-body: "Rubik Variable", system-ui, sans-serif;
+  --font-hand: "Reenie Beanie", cursive;
 
-  --border: #d9d9d9;
-  --border-strong: #bdbdbd;
+  /* Names used by the old sections. They go once every section is rebuilt. */
+  --page: var(--paper);
+  --surface: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  --surface-hover: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  --text: var(--ink);
+  --muted: color-mix(in srgb, var(--ink) 70%, var(--paper));
+  --subtle: color-mix(in srgb, var(--ink) 62%, var(--paper));
+  --border: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  --border-strong: color-mix(in srgb, var(--ink) 32%, var(--paper));
+  --accent: var(--ink);
+  --accent-text: var(--paper);
+}
 
-  --accent: #111111;
-  --accent-text: #ffffff;
+:root[data-lights="off"] {
+  color-scheme: dark;
+
+  --paper: #26282d;
+  --ink: #f1f1ec;
+  --pen: #ff8d7d;
 }
 
 * {
@@ -47,14 +40,14 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--page);
-  color: var(--text);
-  font-family: "Rubik", sans-serif;
-  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
 
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+    background-color 0.4s ease,
+    color 0.3s ease;
 }
 
 button,
@@ -65,6 +58,15 @@ textarea {
 
 button {
   color: inherit;
+}
+
+.hand {
+  color: var(--pen);
+  font-family: var(--font-hand);
+  font-size: clamp(1.95rem, 2.9vw, 2.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  transition: color 0.3s ease;
 }
 
 .reveal {
@@ -95,7 +97,8 @@ section {
     transition: none;
   }
 
-  body {
+  body,
+  .hand {
     transition: none;
   }
 }

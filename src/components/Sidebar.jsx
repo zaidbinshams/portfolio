@@ -7,6 +7,7 @@ import {
   faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { useLights } from "../hooks/useLights";
 import "./Sidebar.css";
 
 const navLinks = [
@@ -59,33 +60,18 @@ function SocialLinks({ className = "" }) {
   );
 }
 
-function ThemeToggle({ mobile = false }) {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "dark";
-  });
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
-  };
-
-  const lightMode = theme === "light";
-
+function ThemeToggle({ lightsOn, onToggle, mobile = false }) {
   return (
     <button
       type="button"
       className={`theme-toggle ${mobile ? "mobile-theme-toggle" : "desktop-theme-toggle"}`}
-      onClick={toggleTheme}
-      aria-label={lightMode ? "Switch to dark mode" : "Switch to light mode"}
+      onClick={onToggle}
+      aria-label={lightsOn ? "Switch to dark mode" : "Switch to light mode"}
     >
-      {lightMode ? <Moon size={16} /> : <Sun size={16} />}
+      {lightsOn ? <Moon size={16} /> : <Sun size={16} />}
 
       {!mobile && (
-        <span>{lightMode ? "Dark mode" : "Light mode"}</span>
+        <span>{lightsOn ? "Dark mode" : "Light mode"}</span>
       )}
     </button>
   );
@@ -93,6 +79,7 @@ function ThemeToggle({ mobile = false }) {
 
 export default function Sidebar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lightsOn, toggleLights } = useLights();
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -125,7 +112,7 @@ export default function Sidebar() {
         </a>
 
         <div className="mobile-header-actions">
-          <ThemeToggle mobile />
+          <ThemeToggle lightsOn={lightsOn} onToggle={toggleLights} mobile />
 
           <button
             className="menu-toggle"
@@ -159,11 +146,11 @@ export default function Sidebar() {
             Resume
           </a>
 
-          <ThemeToggle />
+          <ThemeToggle lightsOn={lightsOn} onToggle={toggleLights} />
         </div>
 
         <div className="sidebar-bottom">
-          <p className="sidebar-status">Currently sleeping</p>
+          <p className="hand">Currently sleeping</p>
           <SocialLinks className="desktop-socials" />
         </div>
       </div>
