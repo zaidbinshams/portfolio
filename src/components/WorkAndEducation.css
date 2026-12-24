@@ -1,0 +1,13 @@
+.work-and-education {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 60px;
+}
+
+/* Below this, a title, its note and the date no longer fit on one line in half
+   the width, so education goes under work. */
+@media (max-width: 1240px) {
+  .work-and-education {
+    grid-template-columns: 1fr;
+  }
+}

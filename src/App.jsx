@@ -1,8 +1,7 @@
 import Header from "./components/Header";
 import Intro from "./components/Intro";
 import Projects from "./components/Projects";
-import Work from "./components/Work";
-import Education from "./components/Education";
+import WorkAndEducation from "./components/WorkAndEducation";
 import Skills from "./components/Skills";
 import MoreProjects from "./components/MoreProjects";
 import Contact from "./components/Contact";
@@ -23,11 +22,7 @@ function App() {
         <Projects lightsOn={lightsOn} />
 
         <Reveal>
-          <Work />
-        </Reveal>
-
-        <Reveal>
-          <Education />
+          <WorkAndEducation />
         </Reveal>
 
         <Reveal>

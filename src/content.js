@@ -116,48 +116,47 @@ export const moreProjects = [
 
 export const work = [
   {
-    role: "Full Stack Developer Intern",
-    organisation: "Vectr Technologies",
-    dates: "May to July 2025",
-    description:
-      "Worked across React Native and backend development, building a user search interface, authenticated friend-request workflow, and API handlers.",
+    title: "Full Stack Developer Intern",
+    detail: "Vectr Technologies",
+    date: "May to July 2025",
   },
   {
-    role: "Content Writer / Journalist",
-    organisation: "DealNTech",
-    dates: "Sep 2022 to now",
+    title: "Content Writer / Journalist",
+    detail: "DealNTech",
+    date: "Sep 2022 to now",
     note: "still going!",
   },
   {
-    role: "Marketing Co-Lead",
-    organisation: "Entrepreneurship Club, VIT-AP",
-    dates: "Sep 2024 to Jun 2025",
+    title: "Marketing Co-Lead",
+    detail: "Entrepreneurship Club, VIT-AP",
+    date: "Sep 2024 to Jun 2025",
   },
   {
-    role: "Content Writer / Journalist",
-    organisation: "SamInsider",
-    dates: "Oct to Dec 2024",
+    title: "Content Writer / Journalist",
+    detail: "SamInsider",
+    date: "Oct to Dec 2024",
   },
 ];
 
+// "score" is handwritten under the date, like a mark on a test paper.
 export const education = [
   {
-    institution: "VIT-AP University",
-    qualification: "B.Tech. in Computer Science",
-    dates: "June 2027",
+    title: "VIT-AP University",
+    detail: "B.Tech. in Computer Science",
+    date: "June 2027",
     score: "8.12 CGPA",
     note: "still here",
   },
   {
-    institution: "Sheffield School",
-    qualification: "Class 12th, CBSE",
-    dates: "May 2023",
+    title: "Sheffield School",
+    detail: "Class 12th, CBSE",
+    date: "May 2023",
     score: "84.6%",
   },
   {
-    institution: "Sheffield School",
-    qualification: "Class 10th, CBSE",
-    dates: "April 2021",
+    title: "Sheffield School",
+    detail: "Class 10th, CBSE",
+    date: "April 2021",
     score: "96.2%",
   },
 ];

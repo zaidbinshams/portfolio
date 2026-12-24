@@ -1,0 +1,67 @@
+.entry-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 20px;
+
+  padding-block: 14px;
+  border-top: 1.5px solid;
+}
+
+.entry-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+.entry-title h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.entry-title .hand {
+  font-size: 32px;
+  line-height: 0.8;
+  rotate: -3deg;
+}
+
+/* Without a score beside it, the detail can use the whole line. */
+.entry-detail:last-child {
+  grid-column: 1 / -1;
+}
+
+.entry-date,
+.entry-score {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Like a mark on a test paper. Without a line height of its own, it can't make
+   its row taller, so the lines in both columns stay level. */
+.entry-score {
+  font-size: 37px;
+  line-height: 0;
+  rotate: -3deg;
+}
+
+@media (max-width: 760px) {
+  .entry-list li {
+    column-gap: 12px;
+  }
+
+  .entry-title h3 {
+    font-size: 17px;
+  }
+
+  .entry-date {
+    font-size: 15px;
+  }
+}
