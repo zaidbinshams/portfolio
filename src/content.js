@@ -1,0 +1,210 @@
+// All the text on the site lives here. Change it here and nowhere else.
+// Fields called "note" are the short remarks written in the handwriting font.
+
+export const name = "Zaid Bin Shams";
+
+export const links = {
+  github: "https://github.com/zaidbinshams",
+  linkedin: "https://www.linkedin.com/in/zaid-bin-shams/",
+  instagram: "https://www.instagram.com/zaid.bin.shams/",
+  email: "mailto:zaidbinshams@gmail.com",
+  resume: "/zaidbinshams-resume.pdf",
+};
+
+export const intro = {
+  greeting: "Hey, I'm Zaid!",
+  bio: "I'm a web developer with a keen interest in technology, photography and world politics. I also like to",
+  crossedOut: "read and write",
+  correction: "watch YouTube",
+  recruiterQuestion: "Are you a recruiter?",
+  resumeLink: "here's my resume",
+};
+
+// Handwritten, shown next to the time where you are.
+export const status = "currently sleeping";
+
+// Section titles. "text" is in the plain font, "note" is handwritten after it.
+export const titles = {
+  projects: { text: "Stuff I've made" },
+  photos: { text: "A glimpse of my gallery" },
+  work: { text: "Work I've done", note: "have I?" },
+  education: { text: "Places I've slept" },
+  skills: { text: "Things I know", note: "and learning" },
+  moreProjects: {
+    text: "Other work",
+    note: "no live links, just trust me (or the code)",
+  },
+  contact: { text: "Say hi", note: "or anything, really" },
+};
+
+export const projects = [
+  {
+    id: "delete-your-github",
+    title: "Delete Your GitHub",
+    note: "this one bites",
+    description:
+      "Reviews a GitHub profile the way a recruiter would. Every joke must cite evidence, or the code throws it out.",
+    technologies: ["React", "TypeScript", "FastAPI", "Gemini"],
+    live: "https://deleteyourgithub.pages.dev",
+    github: "https://github.com/zaidbinshams/delete-your-github",
+  },
+  {
+    id: "jobviously",
+    title: "Jobviously",
+    note: "obviously",
+    description:
+      "Paste a job description, see how you match, and get a one-page resume tailored to it, without inventing anything.",
+    technologies: ["React", "TypeScript", "FastAPI", "Gemini", "LaTeX"],
+    live: "https://jobviously.pages.dev",
+    github: "https://github.com/zaidbinshams/jobviously",
+  },
+  {
+    id: "document-summarizer",
+    title: "Document Summary Assistant",
+    note: "shows its sources",
+    description:
+      "Summarises PDFs and scans, then answers questions with page numbers and quotes it has checked.",
+    technologies: ["React", "FastAPI", "FAISS", "Gemini", "Tesseract"],
+    live: "https://document-summarizer.pages.dev",
+    github: "https://github.com/zaidbinshams/document-summarizer",
+  },
+  {
+    id: "career-circus",
+    title: "Career Circus",
+    note: "very pink. good.",
+    description:
+      "Tracks every job you apply to: how far you got, what it pays and what happened. No account needed.",
+    technologies: ["React", "TypeScript", "Vite"],
+    live: "https://careercircus.pages.dev",
+    github: "https://github.com/zaidbinshams/career-circus",
+  },
+  {
+    id: "warranty-tracker",
+    title: "Warranty Tracker",
+    note: "keep the receipt",
+    description:
+      "Remembers what you bought, how long it's covered and where the receipt is. Reads receipts for you.",
+    technologies: ["React", "TypeScript", "Dexie", "Express", "Gemini"],
+    live: "https://warrantyztracker.pages.dev",
+    github: "https://github.com/zaidbinshams/warranty-tracker",
+  },
+];
+
+export const moreProjects = [
+  {
+    id: "customer-support",
+    title: "Customer Support Automation",
+    description:
+      "Agents that route requests, look things up and ask a human before anything sensitive.",
+    github:
+      "https://github.com/zaidbinshams/customer-support-automation-system",
+  },
+  {
+    id: "college-assistant",
+    title: "AI College Assistant",
+    description: "Answers several college questions in one go.",
+    github: "https://github.com/zaidbinshams/college-assistant",
+  },
+  {
+    id: "portfolio",
+    title: "This portfolio",
+    note: "you are here",
+    description: "The page you're reading, built with React.",
+    github: "https://github.com/zaidbinshams/portfolio",
+  },
+];
+
+export const work = [
+  {
+    role: "Full Stack Developer Intern",
+    organisation: "Vectr Technologies",
+    dates: "May to July 2025",
+    description:
+      "Worked across React Native and backend development, building a user search interface, authenticated friend-request workflow, and API handlers.",
+  },
+  {
+    role: "Content Writer / Journalist",
+    organisation: "DealNTech",
+    dates: "Sep 2022 to now",
+    note: "still going!",
+  },
+  {
+    role: "Marketing Co-Lead",
+    organisation: "Entrepreneurship Club, VIT-AP",
+    dates: "Sep 2024 to Jun 2025",
+  },
+  {
+    role: "Content Writer / Journalist",
+    organisation: "SamInsider",
+    dates: "Oct to Dec 2024",
+  },
+];
+
+export const education = [
+  {
+    institution: "VIT-AP University",
+    qualification: "B.Tech. in Computer Science",
+    dates: "June 2027",
+    score: "8.12 CGPA",
+    note: "still here",
+  },
+  {
+    institution: "Sheffield School",
+    qualification: "Class 12th, CBSE",
+    dates: "May 2023",
+    score: "84.6%",
+  },
+  {
+    institution: "Sheffield School",
+    qualification: "Class 10th, CBSE",
+    dates: "April 2021",
+    score: "96.2%",
+  },
+];
+
+export const knownSkills = [
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Zod",
+  "Node.js",
+  "Vitest",
+  "Express",
+  "Java",
+  "Python",
+  "Pydantic",
+  "pytest",
+  "SQL",
+  "MySQL",
+  "SQLite",
+  "MongoDB",
+  "Redis",
+  "Dexie",
+  "LangChain",
+  "LangGraph",
+  "AI agents",
+  "RAG",
+  "FAISS",
+  "Ollama",
+  "Gemini API",
+  "Tesseract OCR",
+  "Docker",
+  "Linux",
+  "Git",
+  "GitHub Actions",
+  "Postman",
+];
+
+// Handwritten. "after" is the known skill that this one gets written in next to.
+export const learningSkills = [
+  { name: "React Native", after: "React" },
+  { name: "WebSockets", after: "Node.js" },
+  { name: "REST APIs", after: "Express" },
+  { name: "FastAPI", after: "Pydantic" },
+  { name: "PostgreSQL", after: "MySQL" },
+  { name: "GraphQL", after: "MongoDB" },
+  { name: "System Design", after: "Docker" },
+];
+
+export const contactText =
+  "Have something to say, build, discuss, or just want to say hello? Drop me a message.";

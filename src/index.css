@@ -65,6 +65,7 @@ button {
   font-family: var(--font-hand);
   font-size: clamp(1.95rem, 2.9vw, 2.5rem);
   font-weight: 400;
+  letter-spacing: normal;
   line-height: 0.95;
   transition: color 0.3s ease;
 }

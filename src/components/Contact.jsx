@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useForm, ValidationError } from "@formspree/react";
+import { contactText, titles } from "../content";
+import SectionTitle from "./SectionTitle";
 import "./Contact.css";
 
 const FORM_ID = "mnpnrljj";
@@ -77,12 +79,9 @@ export default function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="contact-content">
-        <h2>Say Hi!</h2>
+        <SectionTitle title={titles.contact} />
 
-        <p className="contact-intro">
-          Have something to say, build, discuss, or just want to say hello?
-          Drop me a message.
-        </p>
+        <p className="contact-intro">{contactText}</p>
 
         <form
           className="contact-form"

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { links } from "../content";
 import "./Footer.css";
 
 export default function Footer() {
@@ -6,7 +7,7 @@ export default function Footer() {
     <footer className="site-footer">
       <a
         className="portfolio-source-link"
-        href="https://github.com/zaidbinshams/portfolio"
+        href={`${links.github}/portfolio`}
         target="_blank"
         rel="noreferrer"
       >

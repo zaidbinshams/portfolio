@@ -7,6 +7,7 @@ import {
   faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { links, name, status } from "../content";
 import { useLights } from "../hooks/useLights";
 import "./Sidebar.css";
 
@@ -22,22 +23,22 @@ const navLinks = [
 const socialLinks = [
   {
     label: "GitHub",
-    href: "https://github.com/zaidbinshams",
+    href: links.github,
     icon: faGithub,
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/zaid-bin-shams/",
+    href: links.linkedin,
     icon: faLinkedinIn,
   },
   {
     label: "Email",
-    href: "mailto:zaidbinshams@gmail.com",
+    href: links.email,
     icon: faEnvelope,
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/zaid.bin.shams/",
+    href: links.instagram,
     icon: faInstagram,
   },
 ];
@@ -108,7 +109,7 @@ export default function Sidebar() {
     <aside className={`sidebar ${menuOpen ? "menu-open" : ""}`}>
       <div className="sidebar-header">
         <a href="#top" className="sidebar-name" onClick={closeMenu}>
-          Zaid Bin Shams
+          {name}
         </a>
 
         <div className="mobile-header-actions">
@@ -138,7 +139,7 @@ export default function Sidebar() {
 
           <a
             className="resume-link"
-            href="/zaidbinshams-resume.pdf"
+            href={links.resume}
             target="_blank"
             rel="noreferrer"
             onClick={closeMenu}
@@ -150,7 +151,7 @@ export default function Sidebar() {
         </div>
 
         <div className="sidebar-bottom">
-          <p className="hand">Currently sleeping</p>
+          <p className="hand">{status}</p>
           <SocialLinks className="desktop-socials" />
         </div>
       </div>
