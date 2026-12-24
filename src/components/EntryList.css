@@ -33,22 +33,29 @@
   rotate: -3deg;
 }
 
-/* Without a score beside it, the detail can use the whole line. */
-.entry-detail:last-child {
-  grid-column: 1 / -1;
-}
-
-.entry-date,
-.entry-score {
+.entry-date {
   text-align: right;
   white-space: nowrap;
 }
 
-/* Like a mark on a test paper. Without a line height of its own, it can't make
-   its row taller, so the lines in both columns stay level. */
+/* The score sits beside the last line, or below it when there isn't room. */
+.entry-bottom {
+  grid-column: 1 / -1;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+
+/* Like a mark on a test paper. It is as tall as a line of normal text, so it
+   can't make its row taller and the lines in both columns stay level. */
 .entry-score {
+  margin-left: auto;
   font-size: 37px;
-  line-height: 0;
+  line-height: calc(17px * 1.55);
+  white-space: nowrap;
   rotate: -3deg;
 }
 

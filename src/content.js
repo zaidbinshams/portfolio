@@ -114,6 +114,11 @@ export const moreProjects = [
   },
 ];
 
+// Work and education entries can also have:
+//   note         handwritten after the title
+//   achievement  an extra line under the detail
+//   score        handwritten on the right of the last line, like a mark on a test
+//   link         makes the detail a link
 export const work = [
   {
     title: "Full Stack Developer Intern",
@@ -130,6 +135,8 @@ export const work = [
     title: "Marketing Co-Lead",
     detail: "Entrepreneurship Club, VIT-AP",
     date: "Sep 2024 to Jun 2025",
+    achievement: "National Entrepreneurship Challenge",
+    score: "17th of 1,200+ teams",
   },
   {
     title: "Content Writer / Journalist",
@@ -138,7 +145,6 @@ export const work = [
   },
 ];
 
-// "score" is handwritten under the date, like a mark on a test paper.
 export const education = [
   {
     title: "VIT-AP University",
@@ -146,6 +152,12 @@ export const education = [
     date: "June 2027",
     score: "8.12 CGPA",
     note: "still here",
+  },
+  {
+    title: "Building Agents with Agentic AI",
+    detail: "Certificate, IBM Career Education Program",
+    date: "July 2026",
+    link: "https://courses.ibmcep.cognitiveclass.ai/certificates/52ffdf8636d44fa084c1999081812d0f",
   },
   {
     title: "Sheffield School",
