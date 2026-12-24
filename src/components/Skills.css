@@ -1,42 +1,62 @@
+/* One running line of text, with room above each line for the handwriting. */
 .skills {
-  padding: 8rem 7rem;
-}
-
-.skills-content {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.skills h2 {
   margin: 0;
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-}
+  padding: 0.3em 1.6em 0 0; /* the last insertion on a line may stick out */
 
-.skills-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-
-  margin: 2.5rem 0;
-  padding: 0;
-
+  font-size: clamp(21px, 2.3vw, 30px);
+  letter-spacing: -0.02em;
+  line-height: 2.3;
   list-style: none;
 }
 
-.skills-list:not(.hand) {
-  font-size: 1.3rem;
+.skills li {
+  display: inline;
 }
 
-@media (max-width: 768px) {
-  .skills {
-    padding: 6rem 1.5rem;
-  }
+/* Keeps a skill, its comma and its ^ together on one line. */
+.skill {
+  white-space: nowrap;
+}
 
-  .skills h2 {
-    font-size: clamp(3rem, 14vw, 5rem);
+.insertion {
+  position: relative;
+
+  display: inline-block;
+  width: 0.5em;
+  margin-inline: 0.16em -0.02em;
+
+  line-height: 1;
+}
+
+.insertion svg {
+  position: absolute;
+  top: -0.42em;
+  left: 0;
+
+  width: 0.5em;
+  height: 0.5em;
+
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.insertion-text {
+  position: absolute;
+  bottom: 0.86em;
+  left: 50%;
+
+  font-size: 1.16em;
+  line-height: 0.8;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+@media (max-width: 760px) {
+  .skills {
+    padding-right: 44px;
+    line-height: 2.5;
   }
 }

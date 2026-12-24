@@ -161,24 +161,25 @@ export const education = [
   },
 ];
 
+// The order matters: skills with something handwritten after them (see "after"
+// below) need another skill or two between them, or the notes can overlap.
 export const knownSkills = [
   "JavaScript",
   "TypeScript",
   "React",
-  "Zod",
-  "Node.js",
   "Vitest",
+  "Node.js",
+  "Zod",
   "Express",
+  "Postman",
+  "Docker",
+  "Linux",
+  "Git",
+  "GitHub Actions",
   "Java",
   "Python",
   "Pydantic",
   "pytest",
-  "SQL",
-  "MySQL",
-  "SQLite",
-  "MongoDB",
-  "Redis",
-  "Dexie",
   "LangChain",
   "LangGraph",
   "AI agents",
@@ -187,11 +188,12 @@ export const knownSkills = [
   "Ollama",
   "Gemini API",
   "Tesseract OCR",
-  "Docker",
-  "Linux",
-  "Git",
-  "GitHub Actions",
-  "Postman",
+  "SQL",
+  "MySQL",
+  "SQLite",
+  "MongoDB",
+  "Redis",
+  "Dexie",
 ];
 
 // Handwritten. "after" is the known skill that this one gets written in next to.
@@ -199,10 +201,10 @@ export const learningSkills = [
   { name: "React Native", after: "React" },
   { name: "WebSockets", after: "Node.js" },
   { name: "REST APIs", after: "Express" },
+  { name: "System Design", after: "Docker" },
   { name: "FastAPI", after: "Pydantic" },
   { name: "PostgreSQL", after: "MySQL" },
   { name: "GraphQL", after: "MongoDB" },
-  { name: "System Design", after: "Docker" },
 ];
 
 export const contactText =
