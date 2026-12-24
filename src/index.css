@@ -43,6 +43,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
   overflow-x: clip;
 
   transition:
@@ -58,6 +60,22 @@ textarea {
 
 button {
   color: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 4px;
+}
+
+/* Keeps every section to the same width and side margins. */
+.wrap {
+  width: min(1200px, 100% - 2 * clamp(18px, 5vw, 64px));
+  margin-inline: auto;
 }
 
 .hand {

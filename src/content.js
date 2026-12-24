@@ -14,7 +14,7 @@ export const links = {
 export const intro = {
   greeting: "Hey, I'm Zaid!",
   bio: "I'm a web developer with a keen interest in technology, photography and world politics. I also like to",
-  crossedOut: "read and write",
+  crossedOut: "read and write.",
   correction: "watch YouTube",
   recruiterQuestion: "Are you a recruiter?",
   resumeLink: "here's my resume",

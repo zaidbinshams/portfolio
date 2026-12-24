@@ -1,0 +1,46 @@
+.header {
+  position: relative; /* the bulb hangs from its top edge */
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 26px;
+
+  padding: 24px 88px 24px 0; /* room for the bulb on the right */
+}
+
+.header-name {
+  margin: 0 auto 0 0;
+  font-weight: 500;
+}
+
+.header-links {
+  display: flex;
+  gap: 4px 26px;
+}
+
+.header-links a {
+  padding-block: 8px;
+}
+
+/* On phones the links get a row of their own, under the name and the bulb. */
+@media (max-width: 760px) {
+  .header {
+    display: block;
+    padding: 18px 0 0;
+  }
+
+  .header-name {
+    padding-block: 8px;
+    font-size: 19px;
+  }
+
+  .header-links {
+    justify-content: space-between;
+    gap: 4px 12px;
+
+    margin-top: 16px;
+    padding-block: 4px;
+    border-block: 1.5px solid;
+  }
+}

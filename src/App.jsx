@@ -1,5 +1,5 @@
-import Sidebar from "./components/Sidebar";
-import About from "./components/About";
+import Header from "./components/Header";
+import Intro from "./components/Intro";
 import Projects from "./components/Projects";
 import Work from "./components/Work";
 import Education from "./components/Education";
@@ -7,16 +7,17 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Reveal from "./components/Reveal";
 import Footer from "./components/Footer";
+import { useLights } from "./hooks/useLights";
 
 function App() {
+  const { lightsOn, toggleLights } = useLights();
+
   return (
     <>
-      <Sidebar />
+      <Header lightsOn={lightsOn} onToggleLights={toggleLights} />
 
       <main>
-        <Reveal>
-          <About />
-        </Reveal>
+        <Intro />
 
         <Reveal>
           <Projects />
