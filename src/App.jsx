@@ -6,6 +6,7 @@ import Skills from "./components/Skills";
 import MoreProjects from "./components/MoreProjects";
 import Contact from "./components/Contact";
 import Reveal from "./components/Reveal";
+import SideDoodles from "./components/SideDoodles";
 import { useLights } from "./hooks/useLights";
 
 function App() {
@@ -13,6 +14,8 @@ function App() {
 
   return (
     <>
+      <SideDoodles />
+
       <Header lightsOn={lightsOn} onToggleLights={toggleLights} />
 
       <main>

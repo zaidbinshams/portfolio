@@ -1,0 +1,38 @@
+.side-doodles {
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* behind everything else */
+
+  overflow: hidden;
+  opacity: 0.45; /* the text's colour, but softer */
+  pointer-events: none;
+
+  animation-delay: 0.36s; /* see .arrive in index.css */
+}
+
+.side-doodles svg {
+  position: absolute;
+  top: 0;
+}
+
+/* Both start where the page's 1200px end. */
+.side-doodles-left {
+  right: calc(50% + 600px);
+}
+
+.side-doodles-right {
+  left: calc(50% + 600px);
+}
+
+.side-doodles path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.side-doodles text {
+  fill: currentColor;
+  font-family: var(--font-hand);
+  text-anchor: middle;
+}

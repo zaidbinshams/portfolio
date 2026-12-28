@@ -22,6 +22,7 @@
 }
 
 body {
+  position: relative; /* the doodles are as high as the page */
   margin: 0;
   min-width: 320px;
   background: var(--paper);

@@ -270,3 +270,21 @@ export const contact = {
   failed:
     "That didn't go through. Please try again, or email me at zaidbinshams@gmail.com.",
 };
+
+// Handwritten between the doodles beside the page, on wide screens only.
+export const doodleWords = [
+  "zzz",
+  "why",
+  "8 am",
+  "hi",
+  "lol",
+  "2+2=5",
+  "free wifi?",
+  "lunch",
+  "ok ok",
+  "same",
+  "send help",
+  "help",
+  "bored",
+  "soon",
+];
