@@ -6,7 +6,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-anchor: none; /* holdInPlace.js does this job */
+  overflow-anchor: none; /* glideTo.js does this job */
 }
 
 /* While one project has the page's colours, the others step back. */
