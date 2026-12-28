@@ -21,7 +21,7 @@ export const intro = {
 };
 
 // Handwritten, shown next to the time where you are.
-export const status = "(sleeping, probably)";
+export const status = "(probably asleep)";
 
 // Section titles. "text" is in the plain font, "note" is handwritten after it.
 export const titles = {

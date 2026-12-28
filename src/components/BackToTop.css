@@ -12,24 +12,62 @@
 }
 
 .back-to-top svg {
-  width: 20px;
-  height: 26px;
-
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
 
+.back-to-top span {
+  position: relative; /* the line goes under it */
+}
+
+.back-to-top-arrow {
+  width: 20px;
+  height: 26px;
   transition: transform 0.25s ease;
 }
 
-.back-to-top:hover svg {
+.back-to-top:hover .back-to-top-arrow {
   transform: translateY(-5px);
 }
 
+/* Drawn the same way as the circle in PenCircle.css. */
+.back-to-top-line {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+
+  visibility: hidden;
+  transition: visibility 0.35s;
+}
+
+.back-to-top-line path {
+  stroke-width: 2.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s ease-in-out;
+}
+
+.back-to-top:hover .back-to-top-line,
+.back-to-top:focus-visible .back-to-top-line {
+  visibility: visible;
+}
+
+.back-to-top:hover .back-to-top-line path,
+.back-to-top:focus-visible .back-to-top-line path {
+  stroke-dashoffset: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .back-to-top svg {
+  .back-to-top-arrow,
+  .back-to-top-line,
+  .back-to-top-line path {
     transition: none;
   }
 }

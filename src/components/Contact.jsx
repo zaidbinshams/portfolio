@@ -113,27 +113,31 @@ function ContactForm() {
       onSubmit={handleSubmit}
       noValidate
     >
-      {contact.fields.map((field) => (
-        <Field
-          key={field.name}
-          field={field}
-          problem={problems[field.name] ?? problemFromServer(field.name)}
-          onChange={() => clearProblem(field.name)}
-        />
-      ))}
+      <div className="contact-fields">
+        {contact.fields.map((field) => (
+          <Field
+            key={field.name}
+            field={field}
+            problem={problems[field.name] ?? problemFromServer(field.name)}
+            onChange={() => clearProblem(field.name)}
+          />
+        ))}
+      </div>
 
-      <button
-        className="button button-filled"
-        type="submit"
-        disabled={state.submitting}
-      >
-        {buttonText}
-      </button>
+      <div className="contact-send">
+        <button
+          className="button button-filled"
+          type="submit"
+          disabled={state.submitting}
+        >
+          {buttonText}
+        </button>
 
-      <p className="contact-result" role="status">
-        {state.succeeded && contact.thanks}
-        {state.errors && contact.failed}
-      </p>
+        <p className="contact-result" role="status">
+          {state.succeeded && contact.thanks}
+          {state.errors && contact.failed}
+        </p>
+      </div>
     </form>
   );
 }
@@ -143,17 +147,17 @@ export default function Contact() {
 
   return (
     <section className="section wrap contact" id="contact">
-      <div>
+      <div className="contact-about">
         <SectionTitle title={titles.contact} />
         <p className="contact-text">{contact.text}</p>
         <p className="hand contact-status">
-          it's {time} here. {status}
+          it's {time} here {status}
         </p>
-
-        <nav className="contact-links" aria-label="Other ways to reach me">
-          <OutsideLinks items={contactLinks} />
-        </nav>
       </div>
+
+      <nav className="contact-links" aria-label="Other ways to reach me">
+        <OutsideLinks items={contactLinks} />
+      </nav>
 
       <ContactForm />
       <BackToTop />

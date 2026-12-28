@@ -1,10 +1,18 @@
+/* The left side has the title, the links and "back to top". The right side has the
+   fields, next to the first two, and the button, next to the last. */
 .contact {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
+  grid-template:
+    "about fields" auto
+    "links fields" 1fr
+    "top send" auto / 1fr 1fr;
   gap: 0 60px;
 
   padding-bottom: 80px; /* the end of the page */
+}
+
+.contact-about {
+  grid-area: about;
 }
 
 .contact-text {
@@ -18,27 +26,45 @@
   rotate: -2deg;
 }
 
+/* Their underlines are level with the bottom of the message box. */
 .contact-links {
+  grid-area: links;
+  align-self: end;
+
   display: flex;
   flex-wrap: wrap;
   gap: 4px 26px;
-  margin-top: 22px;
+
+  margin: 22px 0 -12px;
 }
 
 .contact-links a {
   padding-block: 8px;
 }
 
-/* On the left, level with the end of the form. On phones it comes last. */
 .contact .back-to-top {
+  grid-area: top;
   align-self: end;
 }
 
+/* Its two parts are placed in the grid above, as if the form wasn't there. */
 .contact-form {
-  grid-row: span 2;
+  display: contents;
+}
+
+.contact-fields {
+  grid-area: fields;
 
   display: grid;
   gap: 14px;
+}
+
+.contact-send {
+  grid-area: send;
+
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
 }
 
 .contact-form .button {
@@ -98,13 +124,20 @@
 }
 
 @media (max-width: 760px) {
-  .contact-form {
-    grid-row: auto;
+  .contact {
+    grid-template:
+      "about"
+      "links"
+      "fields"
+      "send"
+      "top" / 1fr;
   }
 
-  .contact {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    row-gap: 36px;
+  .contact-links {
+    margin: 22px 0 36px;
+  }
+
+  .contact .back-to-top {
+    margin-top: 36px;
   }
 }
