@@ -113,6 +113,35 @@ a {
   border-color: transparent;
 }
 
+/* Scrollbars are a slim stroke of the pen. Phones keep their own, which fade away. */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 14px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-track {
+    margin-block: 10px; /* in a text box, clear of the round corners */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 44px;
+
+    /* The see-through border makes it thinner, but as easy to grab. */
+    border: 5px solid transparent;
+    border-radius: 7px;
+    background: var(--pen) content-box;
+  }
+
+  /* Firefox has its own way to do this. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--pen) transparent;
+      scrollbar-width: thin;
+    }
+  }
+}
+
 .hand {
   color: var(--pen);
   font-family: var(--font-hand);

@@ -101,7 +101,8 @@
 }
 
 .contact-field textarea {
-  resize: vertical;
+  display: block;
+  resize: none;
 }
 
 .contact-field ::placeholder {
