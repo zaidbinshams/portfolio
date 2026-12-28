@@ -24,11 +24,11 @@
 body {
   position: relative; /* the doodles are as high as the page */
   margin: 0;
-  min-width: 320px;
+  min-width: 280px;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 1.0625rem; /* 17px, or more if the visitor asks their browser for it */
   line-height: 1.55;
   overflow-x: clip;
   overflow-anchor: none; /* or the browser scrolls too when a project opens */
@@ -36,6 +36,13 @@ body {
   transition:
     background-color 0.4s ease,
     color 0.3s ease;
+}
+
+/* For browsers that don't know clip, like iPhones before iOS 16. */
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
 }
 
 button,
@@ -82,7 +89,7 @@ a {
   display: inline-flex;
   align-items: center;
 
-  height: 46px;
+  min-height: 46px;
   padding: 0 20px;
 
   border: 1.5px solid var(--ink);
@@ -156,5 +163,39 @@ a {
   body,
   .hand {
     transition: none;
+  }
+}
+
+/* On paper: dark text on white, every section shown, and nothing that only makes
+   sense on a screen. */
+@media print {
+  :root {
+    --paper: #ffffff !important; /* also beats an open project's colours */
+    --ink: #1a1a1a !important;
+    --pen: #c8102e !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .button-filled {
+    background: none;
+    color: var(--ink);
+  }
+
+  .side-doodles,
+  .light-bulb,
+  .contact-form,
+  .project-plus,
+  .pen-circle,
+  .project:not(.project-open) .project-panel {
+    display: none !important;
   }
 }

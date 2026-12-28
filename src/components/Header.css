@@ -32,10 +32,11 @@
 
   .header-name {
     padding-block: 8px;
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
 
   .header-links {
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 4px 12px;
 

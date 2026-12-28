@@ -56,13 +56,13 @@
 
 .project-description {
   margin: 0;
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.5;
 }
 
 .project-technologies {
   margin: 12px 0 0;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .project-actions {

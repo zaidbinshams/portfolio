@@ -12,6 +12,7 @@
     <meta name="author" content="Zaid Bin Shams" />
     <link rel="canonical" href="https://zaidbinshams.pages.dev/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Fetches both fonts right away, so the text doesn't start in another one. -->
     <link
@@ -80,10 +81,52 @@
 
         document.documentElement.dataset.lights = lights;
       }
+
+      // If the page's own script fails, show the links at the bottom of this file.
+      window.addEventListener(
+        "error",
+        ({ target, filename }) => {
+          const isOurs = filename && filename.startsWith(location.origin);
+          const fallback = document.getElementById("fallback");
+          if (fallback && (target.tagName === "SCRIPT" || isOurs)) {
+            fallback.hidden = false;
+          }
+        },
+        true,
+      );
     </script>
+    <style>
+      #fallback {
+        max-width: 32em;
+        padding: 40px 24px;
+      }
+    </style>
+    <noscript>
+      <style>
+        #fallback {
+          display: block !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- React replaces this. It only shows if the page's script can't run.
+           The links are also in src/content.js. -->
+      <div id="fallback" hidden>
+        <h1>Hey, I'm Zaid!</h1>
+        <p>
+          I'm a web developer. The rest of this page didn't load, so try
+          refreshing it, or find me here:
+        </p>
+        <ul>
+          <li><a href="mailto:zaidbinshams@gmail.com">zaidbinshams@gmail.com</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1VNKHopslyVc_Chv9kuR6h60vq8StOMdP?usp=sharing">My resumes</a></li>
+          <li><a href="https://github.com/zaidbinshams">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/zaid-bin-shams/">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

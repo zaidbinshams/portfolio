@@ -23,19 +23,18 @@
 
 .entry-title h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 500;
 }
 
 .entry-title .hand {
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 0.8;
   rotate: -3deg;
 }
 
 .entry-date {
   text-align: right;
-  white-space: nowrap;
 }
 
 /* The score sits beside the last line, or below it when there isn't room. */
@@ -49,13 +48,18 @@
   column-gap: 8px;
 }
 
+/* Easier to tap. It doesn't move anything. */
+.entry-bottom a {
+  padding-block: 4px;
+}
+
 /* Like a mark on a test paper. It is as tall as a line of normal text, so it
    can't make its row taller and the lines in both columns stay level. */
 .entry-score {
   margin-left: auto;
-  font-size: 37px;
-  line-height: calc(17px * 1.55);
-  white-space: nowrap;
+  font-size: 2.3125rem;
+  line-height: calc(1.0625rem * 1.55);
+  text-align: right;
   rotate: -3deg;
 }
 
@@ -65,10 +69,10 @@
   }
 
   .entry-title h3 {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 
   .entry-date {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }

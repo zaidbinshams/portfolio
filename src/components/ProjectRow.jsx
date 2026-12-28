@@ -7,10 +7,24 @@ export default function ProjectRow({ project, index, isLit, isOpen, onToggle }) 
   const { id, title, note, live, github } = project;
   const panelId = `${id}-panel`;
   const nameRef = useRef(null);
+  const pressedAt = useRef({ x: 0, y: 0 });
 
   const handleRowClick = (event) => {
     // The links in the row do their own thing.
-    if (!event.target.closest("a")) onToggle(index);
+    if (event.target.closest("a")) return;
+
+    // Dragging over the text to select it ends in a click too. Pressing Enter
+    // also makes a click, but one without a mouse, so its "detail" is 0.
+    const { x, y } = pressedAt.current;
+    const hasMoved = Math.hypot(event.clientX - x, event.clientY - y) > 5;
+    const isSelecting =
+      event.detail > 0 && hasMoved && !window.getSelection().isCollapsed;
+
+    if (!isSelecting) onToggle(index);
+  };
+
+  const rememberPress = (event) => {
+    pressedAt.current = { x: event.clientX, y: event.clientY };
   };
 
   const closeFromPanel = () => {
@@ -28,6 +42,7 @@ export default function ProjectRow({ project, index, isLit, isOpen, onToggle }) 
       <div
         className="project-row"
         data-project-row={index}
+        onPointerDown={rememberPress}
         onClick={handleRowClick}
       >
         <div className="project-heading">

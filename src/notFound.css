@@ -1,0 +1,65 @@
+/* Only for 404.html, which works without the rest of the site. */
+@import "@fontsource-variable/rubik/wght.css";
+@import "@fontsource/reenie-beanie/latin-400.css";
+
+:root {
+  color-scheme: light dark;
+  --paper: #f3f3ef;
+  --ink: #1a1a1a;
+  --pen: #c8102e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141414;
+    --ink: #f1f1ec;
+    --pen: #ff8d7d;
+  }
+}
+
+body {
+  display: grid;
+  align-items: center;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px clamp(18px, 5vw, 64px);
+
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1.0625rem/1.55 "Rubik Variable",
+    system-ui,
+    sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+s {
+  text-decoration-color: var(--pen);
+  text-decoration-thickness: 0.09em;
+}
+
+span {
+  display: inline-block;
+
+  color: var(--pen);
+  font-family: "Reenie Beanie", cursive;
+  font-size: 1.3em;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 0.7;
+  rotate: -3deg;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}

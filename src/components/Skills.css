@@ -3,7 +3,7 @@
   margin: 0;
   padding: 0.3em 1.6em 0 0; /* the last insertion on a line may stick out */
 
-  font-size: clamp(21px, 2.3vw, 30px);
+  font-size: clamp(1.3125rem, 2.3vw, 1.875rem);
   letter-spacing: -0.02em;
   line-height: 2.3;
   list-style: none;

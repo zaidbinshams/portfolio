@@ -22,8 +22,13 @@
 
 .more-projects h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 500;
+}
+
+/* Easier to tap. It doesn't move anything. */
+.more-projects h3 a {
+  padding-block: 4px;
 }
 
 .more-projects p {
@@ -31,7 +36,7 @@
 }
 
 .more-projects .hand {
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 0.8;
   rotate: -3deg;
 }
