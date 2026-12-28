@@ -1,62 +1,71 @@
 <!doctype html>
 <html lang="en">
   <head>
-  <meta charset="UTF-8" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
+    <title>Zaid Bin Shams</title>
+    <meta
+      name="description"
+      content="Web developer who builds things like Git Familiar, Delete Your GitHub and Jobviously. See my projects, work and skills, or say hi."
+    />
+    <meta name="author" content="Zaid Bin Shams" />
+    <link rel="canonical" href="https://zaidbinshams.pages.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <title>Zaid Bin Shams</title>
+    <!-- What other sites and chats show when someone shares the link. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zaidbinshams.pages.dev/" />
+    <meta property="og:title" content="Zaid Bin Shams" />
+    <meta
+      property="og:description"
+      content="Web developer who builds things like Git Familiar, Delete Your GitHub and Jobviously. See my projects, work and skills, or say hi."
+    />
+    <meta
+      property="og:image"
+      content="https://zaidbinshams.pages.dev/preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The top of Zaid's portfolio, with notes in red pen"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <meta
-    name="description"
-    content="Zaid Bin Shams is a computer science student interested in AI, software, writing, photography, and world politics."
-  />
+    <!-- The colour of the browser's own bars on phones. -->
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#f3f3ef"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#26282d"
+    />
 
-  <meta name="author" content="Zaid Bin Shams" />
+    <script>
+      // Runs before the page is drawn, so it never flashes the wrong colours:
+      // use the visitor's saved choice, or else their device's setting.
+      {
+        let lights = null;
 
-  <meta
-    name="keywords"
-    content="Zaid Bin Shams, computer science, AI, software, React, Python, portfolio"
-  />
+        try {
+          lights = localStorage.getItem("lights");
+        } catch {
+          // storage is blocked, so follow the device
+        }
 
-  <meta
-  name="theme-color"
-  media="(prefers-color-scheme: dark)"
-  content="#26282d"
-/>
+        if (lights !== "on" && lights !== "off") {
+          const darkDevice = matchMedia("(prefers-color-scheme: dark)").matches;
+          lights = darkDevice ? "off" : "on";
+        }
 
-<meta
-  name="theme-color"
-  media="(prefers-color-scheme: light)"
-  content="#f3f3ef"
-/>
-
-  <script>
-    // Runs before the page is drawn, so it never flashes the wrong colours:
-    // use the visitor's saved choice, or else their device's setting.
-    {
-      let lights = null;
-
-      try {
-        lights = localStorage.getItem("lights");
-      } catch {
-        // storage is blocked, so follow the device
+        document.documentElement.dataset.lights = lights;
       }
-
-      if (lights !== "on" && lights !== "off") {
-        const darkDevice = matchMedia("(prefers-color-scheme: dark)").matches;
-        lights = darkDevice ? "off" : "on";
-      }
-
-      document.documentElement.dataset.lights = lights;
-    }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-</head>
+    </script>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
