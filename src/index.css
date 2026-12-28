@@ -12,7 +12,7 @@
 :root[data-lights="off"] {
   color-scheme: dark;
 
-  --paper: #26282d;
+  --paper: #141414;
   --ink: #f1f1ec;
   --pen: #ff8d7d;
 }

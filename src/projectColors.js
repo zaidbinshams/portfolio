@@ -15,7 +15,7 @@ export const projectColors = {
     night: { paper: "#172f9c", ink: "#ffffff", pen: "#ffe23d" },
   },
   "document-summarizer": {
-    day: { paper: "#141414", ink: "#ffffff", pen: "#ff7a6b" },
+    day: { paper: "#26282d", ink: "#ffffff", pen: "#ff7a6b" },
   },
   "career-circus": {
     day: { paper: "#f0c9f4", ink: "#2a0a2c", pen: "#b0005b" },
