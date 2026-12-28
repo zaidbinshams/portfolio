@@ -4,6 +4,7 @@
   --paper: #f3f3ef; /* page background */
   --ink: #1a1a1a; /* text */
   --pen: #c8102e; /* handwriting and drawings */
+  --scrollbar: #858582; /* on a project it takes that project's pen colour */
 
   --font-body: "Rubik Variable", system-ui, sans-serif;
   --font-hand: "Reenie Beanie", cursive;
@@ -15,6 +16,7 @@
   --paper: #141414;
   --ink: #f1f1ec;
   --pen: #ff8d7d;
+  --scrollbar: #7d7d7a;
 }
 
 * {
@@ -113,7 +115,7 @@ a {
   border-color: transparent;
 }
 
-/* Scrollbars are a slim stroke of the pen. Phones keep their own, which fade away. */
+/* Scrollbars are a slim stroke. Phones keep their own, which fade away. */
 @media (pointer: fine) {
   ::-webkit-scrollbar {
     width: 14px;
@@ -130,13 +132,13 @@ a {
     /* The see-through border makes it thinner, but as easy to grab. */
     border: 5px solid transparent;
     border-radius: 7px;
-    background: var(--pen) content-box;
+    background: var(--scrollbar) content-box;
   }
 
   /* Firefox has its own way to do this. */
   @supports not selector(::-webkit-scrollbar) {
     * {
-      scrollbar-color: var(--pen) transparent;
+      scrollbar-color: var(--scrollbar) transparent;
       scrollbar-width: thin;
     }
   }

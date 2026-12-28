@@ -8,8 +8,9 @@ export function usePageColors(colors) {
   useEffect(() => {
     if (!colors) return;
 
-    const names = Object.keys(colors);
-    names.forEach((name) => root.style.setProperty(`--${name}`, colors[name]));
+    const values = { ...colors, scrollbar: colors.pen };
+    const names = Object.keys(values);
+    names.forEach((name) => root.style.setProperty(`--${name}`, values[name]));
 
     return () => {
       names.forEach((name) => root.style.removeProperty(`--${name}`));
