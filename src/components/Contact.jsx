@@ -1,11 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "@formspree/react";
-import { contact, status, titles } from "../content";
+import { contact, links, status, titles } from "../content";
 import { useTimeInIndia } from "../hooks/useTimeInIndia";
+import BackToTop from "./BackToTop";
+import OutsideLinks from "./OutsideLinks";
 import SectionTitle from "./SectionTitle";
 import "./Contact.css";
 
 const FORM_ID = "mnpnrljj";
+const contactLinks = [
+  { label: "GitHub", href: links.github },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "Email", href: links.email },
+  { label: "Resumes", href: links.resume },
+];
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Returns the problems by field name, or an empty object if all is well.
@@ -140,9 +149,14 @@ export default function Contact() {
         <p className="hand contact-status">
           it's {time} here. {status}
         </p>
+
+        <nav className="contact-links" aria-label="Other ways to reach me">
+          <OutsideLinks items={contactLinks} />
+        </nav>
       </div>
 
       <ContactForm />
+      <BackToTop />
     </section>
   );
 }

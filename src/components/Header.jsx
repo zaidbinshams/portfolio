@@ -1,5 +1,6 @@
 import { links, name } from "../content";
 import LightBulb from "./LightBulb";
+import OutsideLinks from "./OutsideLinks";
 import "./Header.css";
 
 const headerLinks = [
@@ -11,24 +12,11 @@ const headerLinks = [
 
 export default function Header({ lightsOn, onToggleLights }) {
   return (
-    <header className="header wrap arrive">
+    <header className="header wrap arrive" id="top" tabIndex={-1}>
       <p className="header-name">{name}</p>
 
       <nav className="header-links" aria-label="Find me elsewhere">
-        {headerLinks.map(({ label, href }) => {
-          const opensNewTab = !href.startsWith("mailto:");
-
-          return (
-            <a
-              key={label}
-              href={href}
-              target={opensNewTab ? "_blank" : undefined}
-              rel={opensNewTab ? "noreferrer" : undefined}
-            >
-              {label}
-            </a>
-          );
-        })}
+        <OutsideLinks items={headerLinks} />
       </nav>
 
       <LightBulb lightsOn={lightsOn} onToggle={onToggleLights} />

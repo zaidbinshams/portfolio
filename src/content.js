@@ -21,7 +21,7 @@ export const intro = {
 };
 
 // Handwritten, shown next to the time where you are.
-export const status = "sleeping, probably.";
+export const status = "(sleeping, probably)";
 
 // Section titles. "text" is in the plain font, "note" is handwritten after it.
 export const titles = {
@@ -270,6 +270,9 @@ export const contact = {
   failed:
     "That didn't go through. Please try again, or email me at zaidbinshams@gmail.com.",
 };
+
+// Handwritten at the very end of the page.
+export const backToTop = "back to top";
 
 // Handwritten between the doodles beside the page, on wide screens only.
 export const doodleWords = [

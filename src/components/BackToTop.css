@@ -1,0 +1,35 @@
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  width: fit-content;
+  padding-block: 8px;
+
+  font-size: 2rem;
+  text-decoration: none;
+  rotate: -2deg;
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 26px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition: transform 0.25s ease;
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top svg {
+    transition: none;
+  }
+}

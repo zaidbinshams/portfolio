@@ -9,6 +9,11 @@
   padding: 24px 88px 24px 0; /* room for the bulb on the right */
 }
 
+/* "Back to top" moves the keyboard here. */
+.header:focus {
+  outline: none;
+}
+
 .header-name {
   margin: 0 auto 0 0;
   font-weight: 500;

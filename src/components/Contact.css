@@ -1,6 +1,7 @@
 .contact {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
   gap: 0 60px;
 
   padding-bottom: 80px; /* the end of the page */
@@ -17,7 +18,25 @@
   rotate: -2deg;
 }
 
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 22px;
+}
+
+.contact-links a {
+  padding-block: 8px;
+}
+
+/* On the left, level with the end of the form. On phones it comes last. */
+.contact .back-to-top {
+  align-self: end;
+}
+
 .contact-form {
+  grid-row: span 2;
+
   display: grid;
   gap: 14px;
 }
@@ -79,8 +98,13 @@
 }
 
 @media (max-width: 760px) {
+  .contact-form {
+    grid-row: auto;
+  }
+
   .contact {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
     row-gap: 36px;
   }
 }
