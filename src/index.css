@@ -31,6 +31,7 @@ body {
   font-size: 17px;
   line-height: 1.55;
   overflow-x: clip;
+  overflow-anchor: none; /* or the browser scrolls too when a project opens */
 
   transition:
     background-color 0.4s ease,

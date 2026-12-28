@@ -1,24 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { projects, titles } from "../content";
-import { glideTo } from "../glideTo";
 import { usePageColors } from "../hooks/usePageColors";
 import { usePassingRow } from "../hooks/usePassingRow";
 import { projectColors } from "../projectColors";
+import { scrollToProject, stopScrolling } from "../scrollToProject";
 import ProjectRow from "./ProjectRow";
 import "./Projects.css";
 
 const PANEL_TIME = 520; // ms, a little longer than the panel's CSS transition
-const SMALLEST_GAP = 16; // px above a project that is too tall for the screen
-
-// Where a project's name has to go so that all of the open project, from its name
-// to the end of its panel, is in the middle of the screen.
-function getCenteredTop(row) {
-  const panel = row.parentElement.querySelector(".project-panel-content");
-  const height = row.offsetHeight + panel.offsetHeight;
-  const room = document.documentElement.clientHeight - height;
-
-  return Math.max(room / 2, SMALLEST_GAP);
-}
 
 export default function Projects({ lightsOn }) {
   const listRef = useRef(null);
@@ -33,12 +22,12 @@ export default function Projects({ lightsOn }) {
   usePageColors(lightsOn ? colors?.day : (colors?.night ?? colors?.day));
 
   const toggle = (index) => {
-    const row = listRef.current.querySelector(`[data-project-row="${index}"]`);
     const isClosing = open === index;
-    const top = isClosing ? row.getBoundingClientRect().top : getCenteredTop(row);
 
     movingUntil.current = performance.now() + PANEL_TIME;
-    glideTo(row, top, PANEL_TIME);
+    if (isClosing) stopScrolling();
+    else scrollToProject(listRef.current.children[index], PANEL_TIME);
+
     setOpen(isClosing ? null : index);
     // The mouse may have come from another row without being noticed.
     setHovered((current) => (current === null ? null : index));
@@ -60,6 +49,7 @@ export default function Projects({ lightsOn }) {
       if (event.key !== "Escape") return;
 
       movingUntil.current = performance.now() + PANEL_TIME;
+      stopScrolling();
       setOpen(null);
       listRef.current
         .querySelector(`[data-project-row="${open}"] button`)
