@@ -8,7 +8,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/zaid-bin-shams/",
   instagram: "https://www.instagram.com/zaid.bin.shams/",
   email: "mailto:zaidbinshams@gmail.com",
-  resume: "/zaidbinshams-resume.pdf",
+  resume: "https://drive.google.com/drive/folders/1VNKHopslyVc_Chv9kuR6h60vq8StOMdP?usp=sharing",
 };
 
 export const intro = {
@@ -17,11 +17,11 @@ export const intro = {
   crossedOut: "read and write.",
   correction: "watch YouTube",
   recruiterQuestion: "Are you a recruiter?",
-  resumeLink: "here's my resume",
+  resumeLink: "here are my resumes, pick one",
 };
 
 // Handwritten, shown next to the time where you are.
-export const status = "currently sleeping";
+export const status = "sleeping, probably.";
 
 // Section titles. "text" is in the plain font, "note" is handwritten after it.
 export const titles = {
@@ -38,6 +38,16 @@ export const titles = {
 };
 
 export const projects = [
+  {
+    id: "git-familiar",
+    title: "Git Familiar",
+    note: "comes with a cat",
+    description:
+      "Paste a GitHub repo and ask it anything. Every answer points to the exact lines of code, or it isn't shown.",
+    technologies: ["React", "TypeScript", "FastAPI", "LangGraph", "Gemini"],
+    live: "https://gitfamiliar.pages.dev",
+    github: "https://github.com/zaidbinshams/git-familiar",
+  },
   {
     id: "delete-your-github",
     title: "Delete Your GitHub",
@@ -92,6 +102,13 @@ export const projects = [
 
 export const moreProjects = [
   {
+    id: "hire-me-mcp",
+    title: "Hire Me MCP",
+    description:
+      "Lets your AI assistant use Jobviously and Delete Your GitHub, right from the chat.",
+    github: "https://github.com/zaidbinshams/hire-me-mcp",
+  },
+  {
     id: "customer-support",
     title: "Customer Support Automation",
     description:
@@ -126,17 +143,16 @@ export const work = [
     date: "May to July 2025",
   },
   {
-    title: "Content Writer / Journalist",
-    detail: "DealNTech",
-    date: "Sep 2022 to now",
-    note: "still going!",
-  },
-  {
     title: "Marketing Co-Lead",
     detail: "Entrepreneurship Club, VIT-AP",
     date: "Sep 2024 to Jun 2025",
     achievement: "National Entrepreneurship Challenge",
     score: "17th of 1,200+ teams",
+  },
+  {
+    title: "Content Writer / Journalist",
+    detail: "DealNTech",
+    date: "Sep 2022 to Jan 2025",
   },
   {
     title: "Content Writer / Journalist",

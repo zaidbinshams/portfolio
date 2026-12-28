@@ -47,4 +47,5 @@
   rotate: -2deg;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.12em;
+  text-wrap: balance; /* no single word left on a second line */
 }
