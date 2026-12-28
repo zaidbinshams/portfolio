@@ -1,3 +1,7 @@
+.projects {
+  animation-delay: 0.24s; /* see .arrive in index.css */
+}
+
 .project-list {
   margin: 0;
   padding: 0;

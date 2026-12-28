@@ -114,6 +114,19 @@ a {
   transition: color 0.3s ease;
 }
 
+/* The top of the page arrives when it loads: first the header, then the intro,
+   then the projects. The sections below do the same as you scroll to them. */
+.arrive {
+  animation: arrive 0.7s ease backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -128,6 +141,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .arrive {
+    animation: none;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;

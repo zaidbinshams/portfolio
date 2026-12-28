@@ -56,7 +56,7 @@ export default function Projects({ lightsOn }) {
   }, [open]);
 
   return (
-    <section className="wrap" id="projects">
+    <section className="projects wrap arrive" id="projects">
       <h2 className="visually-hidden">{titles.projects.text}</h2>
 
       <ul

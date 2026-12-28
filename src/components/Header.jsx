@@ -11,7 +11,7 @@ const headerLinks = [
 
 export default function Header({ lightsOn, onToggleLights }) {
   return (
-    <header className="header wrap">
+    <header className="header wrap arrive">
       <p className="header-name">{name}</p>
 
       <nav className="header-links" aria-label="Find me elsewhere">
