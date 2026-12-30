@@ -62,6 +62,45 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* Pointing at a link draws a marker line over its underline. The pen has the
+   page's colour, so beside a project it's that project's. Buttons have no
+   underline, and handwritten links have a style of their own. */
+a:not(.button):not(.hand) {
+  position: relative; /* the line is as wide as the link */
+  transition: text-decoration-color 0.35s ease;
+}
+
+a:not(.button):not(.hand)::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+
+  /* Without a "top" it starts where the text does, whatever the link's padding. */
+  width: calc(100% + 4px);
+  height: 8px;
+  margin-top: calc(1.36em - 4px);
+
+  background: var(--pen);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6C20 2.8 38 5.4 58 4S88 3.4 99 4.4' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+
+  clip-path: inset(0 100% 0 0);
+  transition:
+    clip-path 0.35s ease-in-out,
+    background-color 0.3s ease;
+  pointer-events: none;
+}
+
+a:not(.button):not(.hand):hover,
+a:not(.button):not(.hand):focus-visible {
+  text-decoration-color: transparent;
+}
+
+a:not(.button):not(.hand):hover::after,
+a:not(.button):not(.hand):focus-visible::after {
+  clip-path: inset(0);
+}
+
 :focus-visible {
   outline: 3px solid var(--pen);
   outline-offset: 4px;
@@ -192,7 +231,9 @@ a {
   }
 
   body,
-  .hand {
+  .hand,
+  a:not(.button):not(.hand),
+  a:not(.button):not(.hand)::after {
     transition: none;
   }
 }
