@@ -23,6 +23,14 @@ export const intro = {
 // Handwritten, shown next to the time where you are.
 export const status = "(probably asleep)";
 
+// Under the time. Only "linkText" is a link.
+export const friends = {
+  before: "Meet my",
+  linkText: "friends",
+  after: "while you wait.",
+  link: "https://aatmakendrit.pages.dev",
+};
+
 // Section titles. "text" is in the plain font, "note" is handwritten after it.
 export const titles = {
   projects: { text: "Stuff I've made" },

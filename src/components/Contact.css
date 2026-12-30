@@ -26,6 +26,10 @@
   rotate: -2deg;
 }
 
+.contact-friends {
+  margin: 18px 0 0;
+}
+
 /* Their underlines are level with the bottom of the message box. */
 .contact-links {
   grid-area: links;

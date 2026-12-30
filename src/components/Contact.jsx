@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "@formspree/react";
-import { contact, links, status, titles } from "../content";
+import { contact, friends, links, status, titles } from "../content";
 import { useTimeInIndia } from "../hooks/useTimeInIndia";
 import BackToTop from "./BackToTop";
 import OutsideLinks from "./OutsideLinks";
@@ -152,6 +152,13 @@ export default function Contact() {
         <p className="contact-text">{contact.text}</p>
         <p className="hand contact-status">
           it's {time} here {status}
+        </p>
+        <p className="contact-friends">
+          {friends.before}{" "}
+          <a href={friends.link} target="_blank" rel="noreferrer">
+            {friends.linkText}
+          </a>{" "}
+          {friends.after}
         </p>
       </div>
 
