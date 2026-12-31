@@ -150,8 +150,8 @@ export default function Contact() {
       <div className="contact-about">
         <SectionTitle title={titles.contact} />
         <p className="contact-text">{contact.text}</p>
-        <p className="hand contact-status">
-          it's {time} here {status}
+        <p className="contact-time">
+          It's {time} here <span className="hand contact-status">{status}</span>
         </p>
         <p className="contact-friends">
           {friends.before}{" "}

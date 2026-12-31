@@ -27,7 +27,7 @@ export const resumes = {
 };
 
 // Handwritten, shown next to the time where you are.
-export const status = "(probably asleep)";
+export const status = "i'm probably asleep";
 
 // Under the time. Only "linkText" is a link.
 export const friends = {
