@@ -1,4 +1,4 @@
-import { intro, links } from "../content";
+import { intro, links, resumes } from "../content";
 import "./Intro.css";
 
 export default function Intro() {
@@ -10,15 +10,11 @@ export default function Intro() {
       </div>
 
       <p className="intro-recruiter">
-        {intro.recruiterQuestion}{" "}
-        <a
-          className="hand"
-          href={links.resume}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {intro.resumeLink}
+        {intro.recruiterQuestion} {resumes.before}{" "}
+        <a href={links.resume} target="_blank" rel="noreferrer">
+          {resumes.linkText}
         </a>
+        {resumes.after}
       </p>
     </section>
   );

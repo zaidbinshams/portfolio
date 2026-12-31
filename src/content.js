@@ -17,7 +17,13 @@ export const intro = {
   crossedOut: "read and write.",
   correction: "watch YouTube",
   recruiterQuestion: "Are you a recruiter?",
-  resumeLink: "here are my resumes, pick one",
+};
+
+// After the recruiter question. Only "linkText" is a link.
+export const resumes = {
+  before: "Here are my",
+  linkText: "resumes",
+  after: ", pick one.",
 };
 
 // Handwritten, shown next to the time where you are.
