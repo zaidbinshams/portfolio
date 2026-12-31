@@ -94,7 +94,7 @@ a:not(.button):not(.hand)::after {
   left: -2px;
   width: calc(100% + 4px);
   height: 8px;
-  margin-top: calc(1.36em - 4px);
+  margin-top: calc(1.3em - 3.5px); /* centred on the thin line */
 
   background: var(--pen);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6C20 2.8 38 5.4 58 4S88 3.4 99 4.4' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
@@ -118,35 +118,35 @@ a:not(.button):not(.hand):focus-visible::after {
   clip-path: inset(0);
 }
 
-/* The line that leaves goes first, in both directions. */
+/* The line that arrives goes first, so it always overlaps the one that leaves. */
 @media (prefers-reduced-motion: no-preference) {
   /* The real underline returns once its copy is back in place. */
   a:not(.button):not(.hand) {
-    transition: text-decoration-color 0s 0.45s;
+    transition: text-decoration-color 0s 0.35s;
   }
 
   a:not(.button):not(.hand)::before {
     transition:
-      transform 0.35s ease-in-out 0.1s,
-      opacity 0s 0.45s;
+      transform 0.35s ease-in-out,
+      opacity 0s 0.35s;
   }
 
   a:not(.button):not(.hand)::after {
     transition:
-      clip-path 0.35s ease-in-out,
+      clip-path 0.35s ease-in-out 0.05s,
       background-color 0.3s ease;
   }
 
   a:not(.button):not(.hand):hover,
   a:not(.button):not(.hand):focus-visible,
-  a:not(.button):not(.hand):hover::before,
-  a:not(.button):not(.hand):focus-visible::before {
+  a:not(.button):not(.hand):hover::after,
+  a:not(.button):not(.hand):focus-visible::after {
     transition-delay: 0s;
   }
 
-  a:not(.button):not(.hand):hover::after,
-  a:not(.button):not(.hand):focus-visible::after {
-    transition-delay: 0.1s, 0s;
+  a:not(.button):not(.hand):hover::before,
+  a:not(.button):not(.hand):focus-visible::before {
+    transition-delay: 0.05s, 0s;
   }
 }
 
